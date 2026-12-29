@@ -1,0 +1,8 @@
+{
+  "name": "spageit-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Explainable fraud-risk investigation demonstrator",
+  "scripts": {"start": "node server.cjs", "test": "node --test tests/analysis.test.cjs"},
+  "engines": {"node": ">=24"}
+}
