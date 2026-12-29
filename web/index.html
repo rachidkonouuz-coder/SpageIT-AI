@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SpageIT AI — Fraud Intelligence</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+<a href="#overview" class="brand" aria-label="SpageIT AI"><span class="brandmark"><i></i><i></i><i></i></span><span>SpageIT<span class="brand-ai"> AI</span><small>Fraud intelligence</small></span></a>
+<div class="workspace"><span class="workspace-avatar">S</span><span><b>Security workspace</b><small>Demo environment</small></span></div>
+<nav><p>WORKSPACE</p><button class="nav active" data-view="overview"><span>◈</span> Overview</button><button class="nav" data-view="transactions"><span>↔</span> Transactions</button><button class="nav" data-view="alerts"><span>⚑</span> Risk alerts <em id="alertBadge">4</em></button><button class="nav" data-view="agents"><span>⌘</span> AI agents</button><p>INVESTIGATION</p><button class="nav" data-view="lab"><span>✧</span> Scenario lab</button><button class="nav" data-view="graph"><span>◎</span> Network graph</button><p>MANAGE</p><button class="nav" data-view="reports"><span>▤</span> Reports</button><button class="nav" data-view="settings"><span>⚙</span> Settings</button></nav>
+<div class="sidebar-bottom"><div class="connection"><span class="status-dot"></span><div><b>Demo dataset</b><small><span id="connectionText">Connecting to service…</span></small></div></div><button class="profile" id="profileBtn"><span class="avatar">DA</span><span><b>Demo analyst</b><small>Analyst</small></span><span>⋯</span></button></div>
+</aside>
+<main class="main">
+<header class="topbar"><div class="breadcrumb"><button class="mobile-menu" id="menuBtn">☰</button><span>Workspace</span><span>/</span><b id="crumb">Overview</b></div><div class="top-actions"><button class="search-button" id="searchBtn">⌕ <span>Search transactions</span><kbd>Ctrl K</kbd></button><button class="icon-button" id="notifications" title="Risk notifications">♧<i></i></button><span class="top-avatar">DA</span></div></header>
+<div class="content">
+<div class="page-heading"><div><div class="eyebrow"><span class="status-dot"></span> SECURITY OPERATIONS</div><h1 id="pageTitle">Intelligence overview</h1><p id="pageDesc">Monitor transaction risk and review AI-assisted detection in one place.</p></div><div class="heading-actions"><select id="analysisMode" aria-label="Analysis mode"><option value="local">Local analysis</option><option value="llm" disabled>LangGraph LLM</option></select><button id="runBtn" class="primary">▶ &nbsp; Run detection</button></div></div>
+<div id="notice" class="notice" hidden></div>
+<section id="overview" class="view active-view">
+<div class="metrics">
+<article class="metric"><div class="metric-top"><span>Transactions analyzed</span><span class="metric-icon cyan">↔</span></div><strong id="totalMetric">12,480</strong><div class="metric-bottom"><span class="positive">Sample</span><span>processed by local rules</span></div></article>
+<article class="metric"><div class="metric-top"><span>Open cases</span><span class="metric-icon red">⚑</span></div><strong id="flaggedMetric">48</strong><div class="metric-bottom"><span class="negative">Review</span><span>open case queue</span></div></article>
+<article class="metric"><div class="metric-top"><span>At-risk volume</span><span class="metric-icon amber">$</span></div><strong id="volumeMetric">$84,320</strong><div class="metric-bottom"><span class="amber-text">Suspected</span><span>not confirmed losses</span></div></article>
+<article class="metric"><div class="metric-top"><span>High-risk records</span><span class="metric-icon teal">◉</span></div><strong id="coverageMetric">—</strong><div class="metric-bottom"><span class="positive">Threshold</span><span>≥ 60 risk points</span></div></article>
+</div>
+<div class="dashboard-row">
+<article class="panel trend-panel"><div class="panel-head"><div><h2>Risk activity</h2><p>Illustrative historical activity and risk signals</p></div><select id="range" aria-label="Date range"><option value="7">Last 7 days</option><option value="14">Last 14 days</option><option value="30">Last 30 days</option></select></div><div class="chart-summary"><div><strong id="trendTotal">12,480</strong><span> transactions</span></div><div class="legend"><span><i class="legend-dot teal-bg"></i> Activity</span><span><i class="legend-dot amber-bg"></i> Risk signals</span></div></div><canvas id="riskChart" aria-label="Chart of transaction and risk activity"></canvas></article>
+<article class="panel risk-panel"><div class="panel-head"><div><h2>Risk distribution</h2><p>Current analyzed sample</p></div><button class="small-button" data-go="alerts">View alerts ↗</button></div><div class="donut-wrap"><div class="donut"><div><strong id="riskScore">72</strong><small>AVERAGE SCORE</small></div></div></div><div class="risk-list"><div><span><i class="legend-dot teal-bg"></i> Low risk</span><b id="lowPct">—</b></div><div><span><i class="legend-dot amber-bg"></i> Medium risk</span><b id="mediumPct">—</b></div><div><span><i class="legend-dot red-bg"></i> High risk</span><b id="highPct">—</b></div></div></article>
+</div>
+<div class="lower-grid">
+<article class="panel pipeline"><div class="panel-head"><div><h2>Agent workspace</h2><p>Coordinated detection pipeline</p></div><span class="live-label"><i class="status-dot"></i> Ready</span></div><div class="pipeline-nodes"><div class="node"><span class="node-icon">▤</span><b>Data intake</b><small>Normalize</small></div><div class="connector">→</div><div class="node"><span class="node-icon">◈</span><b>Risk analysis</b><small>Detect</small></div><div class="connector">→</div><div class="node"><span class="node-icon">✓</span><b>Review agent</b><small>Verify</small></div></div><div class="pipeline-footer"><span><i class="status-dot"></i> <span id="pipelineStatus">Awaiting a simulation run</span></span><button class="text-button" data-go="agents">Inspect agents ↗</button></div></article>
+<article class="panel priority"><div class="panel-head"><div><h2>Priority cases</h2><p>Highest-risk signals in the queue</p></div><button class="text-button" data-go="alerts">See all ↗</button></div><div id="priorityList"></div></article>
+</div>
+<article class="panel table-panel"><div class="panel-head"><div><h2>Recent transactions</h2><p>Review suspicious behavior and individual transactions.</p></div><button class="small-button" data-go="transactions">All transactions ↗</button></div><div class="table-scroll"><table><thead><tr><th>Transaction</th><th>Counterparty</th><th>Amount</th><th>Risk score</th><th>Status</th><th></th></tr></thead><tbody id="recentRows"></tbody></table></div></article>
+</section>
+<section id="transactions" class="view"><article class="panel table-panel"><div class="panel-head"><div><h2>Transaction ledger</h2><p>Sample records • click a transaction to inspect its signals.</p></div><button class="small-button" id="exportBtn">↓ Export CSV</button></div><div class="filters"><input id="filterInput" placeholder="Search by ID, merchant or channel"><select id="riskFilter"><option value="all">All risk levels</option><option value="high">High risk</option><option value="medium">Medium risk</option><option value="low">Low risk</option></select><select id="statusFilter"><option value="all">All statuses</option><option value="Review">Review</option><option value="Cleared">Cleared</option><option value="Pending">Pending</option><option value="Escalated">Escalated</option></select></div><div class="table-scroll"><table><thead><tr><th>Transaction</th><th>Counterparty</th><th>Amount</th><th>Risk score</th><th>Status</th><th></th></tr></thead><tbody id="allRows"></tbody></table></div><div class="table-footer" id="resultCount"></div></article></section>
+<section id="alerts" class="view"><div class="alert-summary" id="alertsList"></div></section>
+<section id="agents" class="view"><div id="agentCards" class="agent-grid"></div><article class="panel log-panel"><div class="panel-head"><div><h2>Execution log</h2><p>Server events for the current analysis session.</p></div><span id="logMode" class="demo-pill">Local rules</span></div><div id="activityLog"></div></article></section>
+<section id="lab" class="view">
+<div class="lab-grid">
+<article class="panel lab-controls"><div class="panel-head"><div><h2>Scenario builder</h2><p>Adjust fictional transaction features and observe how risk changes.</p></div><span class="demo-pill">Safe sandbox</span></div>
+<label class="field-label" for="presetSelect">Transaction scenario</label><select class="wide" id="presetSelect"><option value="everyday">Everyday purchase</option><option value="large">Unexpected transfer</option><option value="behavior">Unusual activity</option></select>
+<div class="input-pair"><div><label class="field-label" for="scenarioAmount">Amount (USD)</label><input class="wide" id="scenarioAmount" type="number" min="1" max="100000" step="1"></div><div><label class="field-label" for="scenarioBaseline">Typical amount (USD)</label><input class="wide" id="scenarioBaseline" type="number" min="1" max="20000" step="1"></div></div>
+<div class="input-pair"><div><label class="field-label" for="scenarioBalance">Starting balance (USD)</label><input class="wide" id="scenarioBalance" type="number" min="1" max="200000" step="1"></div><div><label class="field-label" for="scenarioAccount">Synthetic account</label><select class="wide" id="scenarioAccount"><option>ACC-1001</option><option>ACC-1002</option><option>ACC-1003</option></select></div></div>
+<div class="range-field"><label for="scenarioAttempts">Payment attempts <b id="attemptLabel">1</b></label><input id="scenarioAttempts" type="range" min="1" max="8" value="1"></div>
+<div class="range-field"><label for="scenarioHour">Transaction hour <b id="hourLabel">14:00</b></label><input id="scenarioHour" type="range" min="0" max="23" value="14"></div>
+<div class="toggle-row"><label for="scenarioRecipient"><b>New counterparty</b><small>Recipient is not in the sample history</small></label><input class="switch" id="scenarioRecipient" type="checkbox"></div>
+<div class="toggle-row"><label for="scenarioDevice"><b>New device</b><small>Device differs from the synthetic profile</small></label><input class="switch" id="scenarioDevice" type="checkbox"></div>
+<div class="lab-actions"><button class="small-button" id="previewScenario">Recalculate score</button><button class="primary" id="addScenario">＋ Add to investigation</button></div>
+<p class="form-note" id="scenarioError" aria-live="polite"></p>
+</article>
+<article class="panel lab-result"><div class="panel-head"><div><h2>Explainable risk preview</h2><p>Calculated by the local backend, not a probability of fraud.</p></div><span class="live-label"><i class="status-dot"></i> Local rules</span></div>
+<div class="preview-ring" id="previewRing"><div><strong id="previewScore">—</strong><small>RISK POINTS / 100</small></div></div><div class="preview-level" id="previewLevel">Waiting for analysis</div><div class="feature-box"><h3>Score contributions</h3><div id="previewFeatures" class="feature-list"><p>Choose a scenario to calculate its risk signals.</p></div></div><p class="form-note">The score is capped at 100. Actual fraud is never established by this score alone.</p></article>
+</div></section>
+<section id="graph" class="view"><article class="panel graph-panel"><div class="panel-head"><div><h2>Transaction network</h2><p>Explore synthetic account relationships, outbound transfers and relevant case signals.</p></div><select id="graphAccount" aria-label="Account focus"><option value="ACC-1001">ACC-1001</option><option value="ACC-1002">ACC-1002</option><option value="ACC-1003">ACC-1003</option></select></div><div class="graph-stats" id="graphStats"></div><div class="graph-key"><span>● Low risk</span><span>● Medium risk</span><span>● High risk</span><span>Click a transaction to inspect</span></div><div class="graph-canvas-wrap"><canvas id="networkCanvas" aria-label="Account transaction relationship graph"></canvas></div><div id="graphCases" class="graph-cases"></div></article></section>
+<section id="reports" class="view"><article class="panel report"><h2>Review report</h2><p>Download a CSV snapshot of the current synthetic transaction records and review decisions.</p><button class="primary" id="reportExport">↓ Export transaction report</button></article></section>
+<section id="settings" class="view"><article class="panel report"><h2>Environment & integration</h2><p><span class="demo-pill">Synthetic dataset</span></p><p><span id="integrationStatus">Checking backend connection…</span> The sample uses synthetic records. Rule scores are not fraud probabilities. External LangGraph analysis requires a configured Python environment and your own credentials.</p><p>OpenRouter and Langfuse credentials belong in the server-side environment, never in the browser.</p><button class="small-button" id="resetBtn">Reset sample data</button></article></section>
+</div>
+</main>
+</div>
+<div id="overlay" class="overlay" hidden><aside class="drawer" role="dialog" aria-modal="true" aria-label="Transaction details"><div class="drawer-head"><div><small>TRANSACTION DETAILS</small><h2 id="drawerId"></h2></div><button class="icon-button" id="closeDrawer" aria-label="Close details">×</button></div><div id="drawerBody"></div><div id="drawerActions"></div></aside></div>
+<script src="data.js"></script>
+<script src="charts.js"></script>
+<script src="app.js"></script><script src="investigation.js"></script>
+</body>
+</html>
+
+
+
